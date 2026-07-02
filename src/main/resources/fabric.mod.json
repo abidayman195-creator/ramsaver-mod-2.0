@@ -1,0 +1,21 @@
+{
+    "schemaVersion": 1,
+    "id": "ramsaver",
+    "version": "1.1.0",
+    "name": "RAM Saver",
+    "description": "Reduce el uso de RAM automáticamente. Ahora con modo silencioso.",
+    "authors": ["Tú"],
+    "license": "CC0-1.0",
+    "environment": "client",
+    "entrypoints": {
+        "main": ["com.ramsaver.RamSaverMod"],
+        "client": ["com.ramsaver.RamSaverClient"]
+    },
+    "mixins": [],
+    "depends": {
+        "fabricloader": ">=0.16.9",
+        "minecraft": "~1.21.1",
+        "java": ">=21",
+        "fabric-api": "*"
+    }
+}
