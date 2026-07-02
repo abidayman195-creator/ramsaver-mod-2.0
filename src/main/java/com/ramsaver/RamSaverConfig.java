@@ -17,16 +17,30 @@ public class RamSaverConfig {
     private static final Path CONFIG_PATH =
         FabricLoader.getInstance().getConfigDir().resolve("ramsaver.json");
 
+    // General
     public boolean enabled = true;
-    public boolean silentMode = false; // NEW: si true, no manda mensajes al chat
+    public boolean silentMode = false;
+    public int checkIntervalTicks = 100;
+
+    // Umbrales de RAM
     public int memoryPressureThresholdPercent = 80;
     public int memoryRecoveryThresholdPercent = 70;
-    public int checkIntervalTicks = 100;
+
+    // GC
     public boolean allowManualGcHint = true;
     public int sustainedPressureChecksBeforeGc = 3;
+
+    // Render bajo presión
     public int minViewDistance = 4;
     public int minSimulationDistance = 4;
     public float minEntityDistanceScaling = 0.5f;
+
+    // FPS bajo presión
+    public int maxFpsUnderPressure = 60;
+
+    // Chunks
+    public boolean autoChunkClean = false; // desactivado por defecto porque hace reload visual
+    public int chunkCleanIntervalTicks = 12000; // cada 10 minutos
 
     public static RamSaverConfig load() {
         if (Files.exists(CONFIG_PATH)) {
