@@ -20,7 +20,7 @@ public class RamSaverClient implements ClientModInitializer {
     // Valores originales guardados antes de bajar ajustes
     private int originalViewDistance;
     private int originalSimulationDistance;
-    private float originalEntityDistanceScaling;
+    private double originalEntityDistanceScaling;
     private ParticlesMode originalParticlesMode;
     private int originalMaxFps;
     private boolean originalVsync;

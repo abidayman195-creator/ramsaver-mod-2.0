@@ -33,7 +33,7 @@ public class RamSaverConfig {
     // Render bajo presión
     public int minViewDistance = 4;
     public int minSimulationDistance = 4;
-    public float minEntityDistanceScaling = 0.5f;
+    public double minEntityDistanceScaling = 0.5;
 
     // FPS bajo presión
     public int maxFpsUnderPressure = 60;
