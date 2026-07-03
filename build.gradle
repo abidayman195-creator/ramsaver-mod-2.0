@@ -2,14 +2,21 @@ plugins {
     id 'fabric-loom' version '1.9.2'
     id 'maven-publish'
 }
-
 version = '1.1.0'
 group = 'com.ramsaver'
-
 base { archivesName = 'ramsaver' }
-
 repositories {
     maven { url 'https://maven.fabricmc.net/' }
+}
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        "ramsaver" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
 }
 
 dependencies {
@@ -18,12 +25,10 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:0.16.9"
     modImplementation "net.fabricmc.fabric-api:fabric-api:0.116.12+1.21.1"
 }
-
 java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
 }
-
 tasks.withType(JavaCompile).configureEach {
     it.options.release = 21
 }
